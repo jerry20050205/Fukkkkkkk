@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>反意义博物馆 · Editable Postmodern Site</title>
+  <meta name="description" content="一个可被访问者共同编辑的后现代抽象个人网站。" />
+  <meta property="og:title" content="反意义博物馆" />
+  <meta property="og:description" content="让网站像墙、像梦、像失控的作品集。" />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="noise"></div>
+  <div class="cursor-orbit" id="cursorOrbit"></div>
+  <canvas id="chaosCanvas" aria-hidden="true"></canvas>
+
+  <aside class="control-dock" aria-label="site controls">
+    <button id="editToggle" class="dock-btn" title="编辑模式">EDIT</button>
+    <button id="randomizeBtn" class="dock-btn" title="随机风格">RND</button>
+    <button id="saveStateBtn" class="dock-btn accent" title="发布公共改动">SAVE</button>
+    <button id="panicBtn" class="dock-btn danger" title="清空本机改动">PANIC</button>
+  </aside>
+
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="home">
+      <span class="brand-mark">∵</span>
+      <span data-edit-key="siteName">反意义博物馆</span>
+    </a>
+    <nav class="nav">
+      <a href="#manifesto">Manifesto</a>
+      <a href="#fragments">Fragments</a>
+      <a href="#rooms">Rooms</a>
+      <a href="#submit">Edit</a>
+    </nav>
+    <span class="sync-pill" id="syncPill">checking sync</span>
+  </header>
+
+  <main id="top">
+    <section class="hero section-snap">
+      <div class="hero-copy">
+        <p class="eyebrow" data-edit-key="eyebrow">PUBLIC PERSONAL HALLUCINATION / 2026</p>
+        <h1 data-edit-key="heroTitle">一个允许陌生人涂改的个人网站。</h1>
+        <p class="hero-sub" data-edit-key="heroSubtitle">它不负责解释我是谁，只负责暴露我的思维如何折叠、跳跃、误读、发光。</p>
+        <div class="hero-actions">
+          <a href="#submit" class="primary-link">写一块碎片</a>
+          <button class="ghost-link" id="collapseMeaningBtn">坍缩意义</button>
+        </div>
+      </div>
+
+      <div class="artifact-stage" id="artifactStage">
+        <div class="artifact ticket draggable" style="--x: 2; --r: -6deg;">SYSTEM<br/>≠<br/>ORDER</div>
+        <div class="artifact circle draggable" style="--x: 8; --r: 11deg;">data is a rumor</div>
+        <div class="artifact paper draggable" style="--x: 5; --r: 3deg;">拖我 / edit me / 误读我</div>
+        <div class="artifact barcode draggable" style="--x: 12; --r: -12deg;"></div>
+      </div>
+    </section>
+
+    <section id="manifesto" class="manifesto section-snap">
+      <div class="section-label">01 / manifesto</div>
+      <div class="split">
+        <h2 data-edit-key="manifestoTitle">我拒绝把个人网站做成一份顺从的简历。</h2>
+        <div class="manifesto-text">
+          <p data-edit-key="manifestoBody">这里更像一个正在发生的展厅：项目是标本，想法是噪音，访问者是共同作者。每一次点击、拖动、修改，都会把“我”的边界变得更不稳定。</p>
+          <p class="tiny-note">打开 EDIT 后，点击文字即可改。点 SAVE 可尝试发布到公共版本。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="fragments" class="fragments section-snap">
+      <div class="section-label">02 / visitor fragments</div>
+      <div class="fragments-head">
+        <h2>公共碎片墙</h2>
+        <p>任何人都可以给这个网站加一段话。它可能是评论，也可能是污染。</p>
+      </div>
+      <div class="fragment-grid" id="fragmentGrid"></div>
+    </section>
+
+    <section id="rooms" class="rooms section-snap">
+      <div class="section-label">03 / rooms</div>
+      <div class="room-grid">
+        <article class="room-card violent">
+          <span>ROOM A</span>
+          <h3 data-edit-key="roomA.title">系统思维的废墟</h3>
+          <p data-edit-key="roomA.text">把复杂任务拆成结构，再故意让结构露出裂缝。</p>
+        </article>
+        <article class="room-card cyan">
+          <span>ROOM B</span>
+          <h3 data-edit-key="roomB.title">数据焦虑剧场</h3>
+          <p data-edit-key="roomB.text">数字不是答案，它只是把混乱换了一种字体。</p>
+        </article>
+        <article class="room-card yellow">
+          <span>ROOM C</span>
+          <h3 data-edit-key="roomC.title">工程化浪漫</h3>
+          <p data-edit-key="roomC.text">如果灵感不能复现，它就只是一次事故。</p>
+        </article>
+        <article class="room-card dark">
+          <span>ROOM D</span>
+          <h3 data-edit-key="roomD.title">作品集反叙事</h3>
+          <p data-edit-key="roomD.text">不按时间线排列，而按情绪、风险、错误和野心排列。</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="submit" class="submit-zone section-snap">
+      <div class="section-label">04 / open edit</div>
+      <div class="submit-card">
+        <h2>向网站投掷一块文本</h2>
+        <p>你的文本会出现在公共碎片墙。若未配置 Netlify Blobs，它会先保存在当前浏览器里。</p>
+        <form id="fragmentForm" class="fragment-form">
+          <input id="fragmentAuthor" maxlength="24" placeholder="署名，例如：匿名观众" />
+          <textarea id="fragmentText" maxlength="220" placeholder="写一句后现代废话，或者非常认真地说点什么。"></textarea>
+          <div class="form-row">
+            <input id="editCode" placeholder="可选编辑码：如果站长设置了才需要" />
+            <button type="submit">PUBLISH FRAGMENT</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p data-edit-key="footerText">Built as a public editable anti-portfolio. Hosted on Netlify.</p>
+    <button id="exportBtn">导出当前内容 JSON</button>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
